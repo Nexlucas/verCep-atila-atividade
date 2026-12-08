@@ -1,9 +1,8 @@
 import './style.css'
 
-import { useState } from 'react';
-import { buscarCep } from '../../services/BuscarCep';
+import { useEffect, useState } from 'react';
 
-export default function Endereco() {
+export default function BuscarCep() {
 
     const [cep, setCep] = useState('');
     const [endereco, setEndereco] = useState({
@@ -13,21 +12,33 @@ export default function Endereco() {
         estado: ''
     });
 
-    async function consultar() {
-        try {
-            const dados = await buscarCep(cep);
+    useEffect(() => {
 
-            setEndereco({
-                rua: dados.logradouro,
-                bairro: dados.bairro,
-                cidade: dados.localidade,
-                estado: dados.uf
-            });
+    const cepLimpo = cep.replace(/\D/g, '');
 
-        } catch (error) {
-            alert(error.message);
-        }
+    if (cepLimpo.length !== 8) {
+        return;
     }
+
+    async function consultarCep() {
+        const resposta = await fetch(
+            `https://viacep.com.br/ws/${cepLimpo}/json/`
+        );
+
+        const dados = await resposta.json();
+
+        setEndereco({
+            rua: dados.logradouro,
+            bairro: dados.bairro,
+            cidade: dados.localidade,
+            estado: dados.uf
+        });
+
+        }
+
+        consultarCep();
+
+    }, [cep]);
 
     return (
         <div className='main'>
@@ -41,10 +52,6 @@ export default function Endereco() {
                         value={cep}
                         onChange={(e) => setCep(e.target.value)}
                     />
-                    <button type="button" onClick={consultar}>
-                        Buscar CEP
-                    </button>
-
                 </div>
             </div>
 

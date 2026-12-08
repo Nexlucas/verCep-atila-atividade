@@ -1,7 +1,7 @@
 .main{
     display: flex;
     flex-direction: column;
-    gap: 100px;
+    gap: 10px;
     color: #fff;
 }
 .header{
@@ -58,7 +58,7 @@
 .input {
     display: flex;
     align-items: center;
-    width: 100%;
+    width: 150px;
     max-width: 500px;
     gap: 10px;
 }
@@ -74,6 +74,7 @@
     font-size: 16px;
     background-color: #fff;
     transition: 0.3s;
+    text-align: center;
 }
 
 .input input:focus {

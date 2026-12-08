@@ -1,8 +1,8 @@
 import './App.css'
-import Endereco from './components/endereco';
+import BuscarCep from './components/BuscarCep';
 
 export default function App() {
   return (
-    <Endereco/>
+    <BuscarCep/>
   );
 }
